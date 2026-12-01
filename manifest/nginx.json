@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "runtime": "config",
+  "symbols": [
+    { "kind": "config_path", "id": "ngx_listen", "pattern": "*.listen", "conf": "high",
+      "ir": { "domain": "net", "ops": ["bind"], "object": "endpoint", "protocol": "tcp",
+              "scope": "exact", "mode": "allow" },
+      "value_role": "port" },
+    { "kind": "config_path", "id": "ngx_root", "pattern": "*.root", "conf": "high",
+      "ir": { "domain": "fs", "ops": ["read"], "object": "dir", "scope": "prefix",
+              "mode": "allow" },
+      "value_role": "path" },
+    { "kind": "config_path", "id": "ngx_access_log", "pattern": "*.access_log", "conf": "high",
+      "ir": { "domain": "fs", "ops": ["write"], "object": "file", "scope": "exact",
+              "mode": "allow" },
+      "value_role": "path" },
+    { "kind": "config_path", "id": "ngx_error_log", "pattern": "*.error_log", "conf": "high",
+      "ir": { "domain": "fs", "ops": ["write"], "object": "file", "scope": "exact",
+              "mode": "allow" },
+      "value_role": "path" },
+    { "kind": "config_path", "id": "ngx_include", "pattern": "*.include", "conf": "high",
+      "ir": { "domain": "fs", "ops": ["read"], "object": "file", "scope": "exact",
+              "mode": "allow" },
+      "value_role": "path" }
+  ],
+  "modules": []
+}

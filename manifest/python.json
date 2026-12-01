@@ -1,0 +1,1536 @@
+{
+  "schema": 2,
+  "runtime": "python",
+  "symbols": [
+    {
+      "kind": "call",
+      "id": "py_open",
+      "callee": "open",
+      "conf": "high",
+      "ir": {
+        "domain": "fs",
+        "ops": [
+          "read"
+        ],
+        "object": "file",
+        "scope": "auto",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "path",
+          "at": 0,
+          "required": true
+        },
+        {
+          "role": "mode",
+          "at": 1,
+          "kws": [
+            "mode"
+          ],
+          "map": {
+            "w": "write",
+            "a": "write",
+            "x": "write",
+            "r": "read",
+            "+": "write"
+          },
+          "default": "read"
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_requests",
+      "callee": "requests.*",
+      "conf": "high",
+      "ir": {
+        "domain": "net",
+        "ops": [
+          "connect"
+        ],
+        "object": "endpoint",
+        "protocol": "tcp",
+        "scope": "exact",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "url",
+          "at": 0,
+          "kws": [
+            "url"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_urlopen",
+      "callee": "urllib.request.urlopen",
+      "conf": "high",
+      "ir": {
+        "domain": "net",
+        "ops": [
+          "connect"
+        ],
+        "object": "endpoint",
+        "protocol": "tcp",
+        "scope": "exact",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "url",
+          "at": 0,
+          "kws": [
+            "url"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_subprocess_run",
+      "callee": "subprocess.run",
+      "conf": "high",
+      "ir": {
+        "domain": "proc",
+        "ops": [
+          "execute"
+        ],
+        "object": "exe",
+        "scope": "exact",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "cmd",
+          "at": 0,
+          "required": true
+        },
+        {
+          "role": "shell",
+          "kws": [
+            "shell"
+          ],
+          "required": false
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_subprocess_call",
+      "callee": "subprocess.call",
+      "conf": "high",
+      "ir": {
+        "domain": "proc",
+        "ops": [
+          "execute"
+        ],
+        "object": "exe",
+        "scope": "exact",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "cmd",
+          "at": 0,
+          "required": true
+        },
+        {
+          "role": "shell",
+          "kws": [
+            "shell"
+          ],
+          "required": false
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_subprocess_popen",
+      "callee": "subprocess.Popen",
+      "conf": "high",
+      "ir": {
+        "domain": "proc",
+        "ops": [
+          "execute"
+        ],
+        "object": "exe",
+        "scope": "exact",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "cmd",
+          "at": 0,
+          "required": true
+        },
+        {
+          "role": "shell",
+          "kws": [
+            "shell"
+          ],
+          "required": false
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_check_output",
+      "callee": "subprocess.check_output",
+      "conf": "high",
+      "ir": {
+        "domain": "proc",
+        "ops": [
+          "execute"
+        ],
+        "object": "exe",
+        "scope": "exact",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "cmd",
+          "at": 0,
+          "required": true
+        },
+        {
+          "role": "shell",
+          "kws": [
+            "shell"
+          ],
+          "required": false
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_execv",
+      "callee": "os.execv",
+      "conf": "high",
+      "ir": {
+        "domain": "proc",
+        "ops": [
+          "execute"
+        ],
+        "object": "exe",
+        "scope": "exact",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "exe",
+          "at": 0,
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_execve",
+      "callee": "os.execve",
+      "conf": "high",
+      "ir": {
+        "domain": "proc",
+        "ops": [
+          "execute"
+        ],
+        "object": "exe",
+        "scope": "exact",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "exe",
+          "at": 0,
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_makedirs",
+      "callee": "os.makedirs",
+      "conf": "high",
+      "ir": {
+        "domain": "fs",
+        "ops": [
+          "mkdir"
+        ],
+        "object": "dir",
+        "scope": "auto",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "path",
+          "at": 0,
+          "kws": [
+            "name"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_mkdir",
+      "callee": "os.mkdir",
+      "conf": "high",
+      "ir": {
+        "domain": "fs",
+        "ops": [
+          "mkdir"
+        ],
+        "object": "dir",
+        "scope": "auto",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "path",
+          "at": 0,
+          "kws": [
+            "path"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_logging_filehandler",
+      "callee": "logging.FileHandler",
+      "conf": "high",
+      "ir": {
+        "domain": "fs",
+        "ops": [
+          "write"
+        ],
+        "object": "file",
+        "scope": "auto",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "path",
+          "at": 0,
+          "kws": [
+            "filename"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_logging_basicconfig",
+      "callee": "logging.basicConfig",
+      "conf": "high",
+      "ir": {
+        "domain": "fs",
+        "ops": [
+          "write"
+        ],
+        "object": "file",
+        "scope": "auto",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "path",
+          "kws": [
+            "filename"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_http_server",
+      "callee": "http.server.ThreadingHTTPServer",
+      "conf": "high",
+      "ir": {
+        "domain": "net",
+        "ops": [
+          "bind"
+        ],
+        "object": "endpoint",
+        "protocol": "tcp",
+        "scope": "exact",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "endpoint",
+          "at": 0,
+          "kws": [
+            "server_address"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "call",
+      "id": "py_http_server_plain",
+      "callee": "http.server.HTTPServer",
+      "conf": "high",
+      "ir": {
+        "domain": "net",
+        "ops": [
+          "bind"
+        ],
+        "object": "endpoint",
+        "protocol": "tcp",
+        "scope": "exact",
+        "mode": "allow"
+      },
+      "args": [
+        {
+          "role": "endpoint",
+          "at": 0,
+          "kws": [
+            "server_address"
+          ],
+          "required": true
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "fs": [
+        {
+          "path": "/etc/ssl/certs/",
+          "scope": "prefix"
+        }
+      ],
+      "net": [
+        {
+          "ops": [
+            "connect"
+          ],
+          "protocol": "tcp",
+          "ports": [
+            80,
+            443
+          ]
+        }
+      ],
+      "note": "TLS 证书链",
+      "id": "mod_http_client",
+      "module": "http.client",
+      "conf": "high"
+    },
+    {
+      "fs": [
+        {
+          "path": "/etc/ssl/certs/",
+          "scope": "prefix"
+        },
+        {
+          "path": "/etc/resolv.conf",
+          "scope": "exact"
+        },
+        {
+          "path": "/etc/hosts",
+          "scope": "exact"
+        }
+      ],
+      "net": [
+        {
+          "ops": [
+            "connect"
+          ],
+          "protocol": "tcp",
+          "ports": [
+            80,
+            443
+          ]
+        }
+      ],
+      "note": "requests：第三方 HTTP 客户端（TLS 证书 + DNS；与 http.client 同资源面）",
+      "id": "mod_requests",
+      "module": "requests",
+      "conf": "high"
+    },
+    {
+      "fs": [
+        {
+          "path": "/etc/ssl/certs/",
+          "scope": "prefix"
+        },
+        {
+          "path": "/etc/resolv.conf",
+          "scope": "exact"
+        },
+        {
+          "path": "/etc/hosts",
+          "scope": "exact"
+        }
+      ],
+      "net": [
+        {
+          "ops": [
+            "connect"
+          ],
+          "protocol": "tcp",
+          "ports": [
+            80,
+            443
+          ]
+        }
+      ],
+      "note": "TLS + DNS",
+      "id": "mod_urllib_request",
+      "module": "urllib.request",
+      "conf": "high"
+    },
+    {
+      "fs": [
+        {
+          "path": "/usr/lib64/libsqlite3.so",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "C 扩展 DT_NEEDED",
+      "id": "mod_sqlite3",
+      "module": "sqlite3",
+      "conf": "high"
+    },
+    {
+      "fs": [],
+      "net": [
+        {
+          "ops": [
+            "connect",
+            "bind"
+          ],
+          "protocol": "tcp",
+          "ports": []
+        }
+      ],
+      "note": "socket 本体；出站端口由业务声明",
+      "id": "mod_socket",
+      "module": "socket",
+      "conf": "high"
+    },
+    {
+      "fs": [
+        {
+          "path": "/usr/share/zoneinfo/",
+          "scope": "prefix"
+        },
+        {
+          "path": "/etc/localtime",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "时区数据库",
+      "id": "mod_zoneinfo",
+      "module": "zoneinfo",
+      "conf": "high"
+    },
+    {
+      "fs": [],
+      "net": [],
+      "note": "盲区登记：动态装载不可静态分析",
+      "id": "mod_ctypes",
+      "module": "ctypes",
+      "conf": "high"
+    },
+    {
+      "id": "mod_imaplib",
+      "module": "imaplib",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/xxx 1",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/xxx 1",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/yyy",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/yyz 2",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/yyz 2",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/yyz 2",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_mimetypes",
+      "module": "mimetypes",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/etc/mime.types",
+          "scope": "exact"
+        },
+        {
+          "path": "/etc/httpd/mime.types",
+          "scope": "exact"
+        },
+        {
+          "path": "/etc/httpd/conf/mime.types",
+          "scope": "exact"
+        },
+        {
+          "path": "/etc/apache/mime.types",
+          "scope": "exact"
+        },
+        {
+          "path": "/etc/apache2/mime.types",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/local/etc/httpd/conf/mime.types",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/local/lib/netscape/mime.types",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/local/etc/httpd/conf/mime.types",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_platform",
+      "module": "platform",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/etc/os-release",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/lib/os-release",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_tempfile",
+      "module": "tempfile",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/tmptpu9nin8",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/tmppbi8f0hy",
+          "scope": "exact"
+        },
+        {
+          "path": "/var/tmp",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/tmp",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_trace",
+      "module": "trace",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/local",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/local.py",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/local.py",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/local.py",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_uuid",
+      "module": "uuid",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/sbin",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_zipimport",
+      "module": "zipimport",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/myimport.zip",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/myimport.zip/mydirectory",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod__aix_support",
+      "module": "_aix_support",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/_aix_support.%s",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/bin/lslpp",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/bin/lslpp -Lqc bos.rte",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod__osx_support",
+      "module": "_osx_support",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/_osx_support.%s",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/bin/xcrun -find %s",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/include",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_asyncio_trsock",
+      "module": "asyncio.trsock",
+      "conf": "high",
+      "fs": [],
+      "net": [
+        {
+          "ops": [
+            "connect"
+          ],
+          "protocol": "tcp",
+          "ports": []
+        }
+      ],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_ctypes_util",
+      "module": "ctypes.util",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/ccs/bin/dump",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/bin/crle",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/bin/crle",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/bin/crle",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_ctypes__aix",
+      "module": "ctypes._aix",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/bin/dump",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_ctypes_macholib_dyld",
+      "module": "ctypes.macholib.dyld",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/local/lib",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/lib",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_idlelib_help",
+      "module": "idlelib.help",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/var/www/html/python/",
+          "scope": "exact"
+        },
+        {
+          "path": "/var/www/html/python/index.html",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/share/doc/",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_idlelib_idle_test_test_config",
+      "module": "idlelib.idle_test.test_config",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/home/foo",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/foo/.idlerc",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/foo/cpython",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/foo/cpython/.idlerc",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/foo",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_multiprocessing_util",
+      "module": "multiprocessing.util",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/var/tmp",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/tmp",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_pydoc_data_topics",
+      "module": "pydoc_data.topics",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/local/lib/pythonX.Y/os.pyc",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_site-packages_lldb_plugins_scripted_process",
+      "module": "site-packages.lldb.plugins.scripted_process",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/lib/dyld",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_datetimetester",
+      "module": "test.datetimetester",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/share/zoneinfo",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_genericpath",
+      "module": "test.test_genericpath",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/home/swenson/spam",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen/spam",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen/spam",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen/eggs",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen/",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen/spam",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen/spam",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_getpath",
+      "module": "test.test_getpath",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/bin",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/bin/python",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/lib/python9.8/os.py",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/lib/python9.8/lib-dynload",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/bin/python",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/bin/python",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/lib/python98.zip",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/lib/python9.8",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_gettext",
+      "module": "test.test_gettext",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/etc/passwd",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_launcher",
+      "module": "test.test_launcher",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/bin/not-python",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_logging",
+      "module": "test.test_logging",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/var/run/syslog",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_ntpath",
+      "module": "test.test_ntpath",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/home/swenson/spam",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen/spam",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen/spam",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen/spam",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/swen/spam",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_perfmaps",
+      "module": "test.test_perfmaps",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/perf-{os.getpid()}.map",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_perf_profiler",
+      "module": "test.test_perf_profiler",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/perf-{process.pid}.map",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/perf-{process.pid}.map",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/perf-{child_pid}.map",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/perf-{process.pid}.map",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/perf-{process.pid}.map",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/perf-{child_pid}.map",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_posixpath",
+      "module": "test.test_posixpath",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/home/victor",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/victor",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/victor/",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/victor",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/user/bar",
+          "scope": "exact"
+        },
+        {
+          "path": "/home/user/bar",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/local",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/local",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_robotparser",
+      "module": "test.test_robotparser",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/xxx",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/a.html",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/a.html",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_shutil",
+      "module": "test.test_shutil",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/bin/dump -o %s",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_ssl",
+      "module": "test.test_ssl",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/etc/os-release",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_subprocess",
+      "module": "test.test_subprocess",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/opt/nonexistent_binary",
+          "scope": "exact"
+        },
+        {
+          "path": "/opt/nonexistent_binary",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/bin/",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/local/bin",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_urlparse",
+      "module": "test.test_urlparse",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/junk.txt",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/junk.txt",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/junk.txt",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/junk.txt",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/junk.txt",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/junk.txt",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/junk.txt",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/junk.txt",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test__test_multiprocessing",
+      "module": "test._test_multiprocessing",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/var/test.pipe",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_support_strace_helper",
+      "module": "test.support.strace_helper",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/bin/strace",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_asyncio_test_sock_lowlevel",
+      "module": "test.test_asyncio.test_sock_lowlevel",
+      "conf": "high",
+      "fs": [],
+      "net": [
+        {
+          "ops": [
+            "connect"
+          ],
+          "protocol": "tcp",
+          "ports": []
+        }
+      ],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_ctypes_test_macholib",
+      "module": "test.test_ctypes.test_macholib",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/lib/libSystem.B.dylib",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/lib/libz.1.dylib",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/lib/libSystem.dylib",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/lib/libSystem.B.dylib",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/lib/libpthread.dylib",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_importlib_test_namespace_pkgs",
+      "module": "test.test_importlib.test_namespace_pkgs",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/xxyy/portion1",
+          "scope": "exact"
+        },
+        {
+          "path": "/tmp/xxyy/portion2",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_pathlib_test_pathlib",
+      "module": "test.test_pathlib.test_pathlib",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/Documents",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_test_test_zoneinfo_test_zoneinfo",
+      "module": "test.test_zoneinfo.test_zoneinfo",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/share/zoneinfo",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/share/zoneinfo",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/share/zoneinfo",
+          "scope": "exact"
+        },
+        {
+          "path": "/etc/zoneinfo:/usr/share/zoneinfo",
+          "scope": "exact"
+        },
+        {
+          "path": "/etc/zoneinfo:/usr/share/zoneinfo",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod_Tools_scripts_summarize_stats",
+      "module": "Tools.scripts.summarize_stats",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/tmp/py_stats/",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    },
+    {
+      "id": "mod__pyrepl_terminfo",
+      "module": "_pyrepl.terminfo",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/etc/terminfo",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/lib/terminfo",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/share/terminfo",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/share/lib/terminfo",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/share/misc/terminfo",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/local/lib/terminfo",
+          "scope": "exact"
+        },
+        {
+          "path": "/usr/local/share/terminfo",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "自动扫描（.py 硬编码路径/import 网络面）"
+    }
+  ],
+  "non_resource": [
+    "os",
+    "os.path",
+    "os.path.*",
+    "os.environ.*",
+    "os.getcwd",
+    "re",
+    "re.*",
+    "json",
+    "json.*",
+    "math",
+    "math.*",
+    "datetime",
+    "datetime.*",
+    "time",
+    "time.*",
+    "random",
+    "random.*",
+    "itertools",
+    "itertools.*",
+    "functools",
+    "functools.*",
+    "collections",
+    "collections.*",
+    "string",
+    "string.*",
+    "copy",
+    "copy.*",
+    "operator",
+    "operator.*",
+    "statistics",
+    "statistics.*",
+    "decimal",
+    "decimal.*",
+    "fractions",
+    "fractions.*",
+    "uuid",
+    "uuid.*",
+    "hashlib",
+    "hashlib.*",
+    "base64",
+    "base64.*",
+    "binascii",
+    "binascii.*",
+    "textwrap",
+    "textwrap.*",
+    "typing",
+    "typing.*",
+    "csv",
+    "csv.*",
+    "sys",
+    "sys.*",
+    "print",
+    "logging.getLogger",
+    "logging",
+    "http.server",
+    "subprocess",
+    "subprocess.*",
+    "threading",
+    "threading.*"
+  ]
+}

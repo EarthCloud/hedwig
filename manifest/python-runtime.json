@@ -1,0 +1,149 @@
+{
+  "schema": 2,
+  "runtime": "python",
+  "modules": [
+    {
+      "id": "mod_http_client",
+      "module": "http.client",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/etc/ssl/certs/",
+          "scope": "prefix"
+        }
+      ],
+      "net": [
+        {
+          "ops": [
+            "connect"
+          ],
+          "protocol": "tcp",
+          "ports": [
+            80,
+            443
+          ]
+        }
+      ],
+      "note": "TLS 证书链（半自动生成占位）"
+    },
+    {
+      "id": "mod_requests",
+      "module": "requests",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/etc/ssl/certs/",
+          "scope": "prefix"
+        },
+        {
+          "path": "/etc/resolv.conf",
+          "scope": "exact"
+        },
+        {
+          "path": "/etc/hosts",
+          "scope": "exact"
+        }
+      ],
+      "net": [
+        {
+          "ops": [
+            "connect"
+          ],
+          "protocol": "tcp",
+          "ports": [
+            80,
+            443
+          ]
+        }
+      ],
+      "note": "第三方 HTTP 客户端（与 urllib 同资源面）"
+    },
+    {
+      "id": "mod_urllib",
+      "module": "urllib.request",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/etc/ssl/certs/",
+          "scope": "prefix"
+        },
+        {
+          "path": "/etc/resolv.conf",
+          "scope": "exact"
+        },
+        {
+          "path": "/etc/hosts",
+          "scope": "exact"
+        }
+      ],
+      "net": [
+        {
+          "ops": [
+            "connect"
+          ],
+          "protocol": "tcp",
+          "ports": [
+            80,
+            443
+          ]
+        }
+      ],
+      "note": "TLS + DNS 解析"
+    },
+    {
+      "id": "mod_sqlite3",
+      "module": "sqlite3",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/lib64/libsqlite3.so",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "C 扩展 DT_NEEDED"
+    },
+    {
+      "id": "mod_socket",
+      "module": "socket",
+      "conf": "high",
+      "fs": [],
+      "net": [
+        {
+          "ops": [
+            "connect",
+            "bind"
+          ],
+          "protocol": "tcp",
+          "ports": []
+        }
+      ],
+      "note": "socket 本体；出站端口由业务声明"
+    },
+    {
+      "id": "mod_zoneinfo",
+      "module": "zoneinfo",
+      "conf": "high",
+      "fs": [
+        {
+          "path": "/usr/share/zoneinfo/",
+          "scope": "prefix"
+        },
+        {
+          "path": "/etc/localtime",
+          "scope": "exact"
+        }
+      ],
+      "net": [],
+      "note": "时区数据库"
+    },
+    {
+      "id": "mod_ctypes",
+      "module": "ctypes",
+      "conf": "low",
+      "fs": [],
+      "net": [],
+      "note": "盲区登记：动态装载不可静态分析"
+    }
+  ]
+}

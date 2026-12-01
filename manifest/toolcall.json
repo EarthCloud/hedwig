@@ -1,0 +1,30 @@
+{
+  "schema": 2,
+  "runtime": "toolcall",
+  "symbols": [
+    { "kind": "call", "id": "write_file", "callee": "write_file", "conf": "high",
+      "ir": { "domain": "fs", "ops": ["write"], "object": "file", "scope": "auto", "mode": "allow" },
+      "args": [ { "role": "path", "kws": ["path"], "required": true } ] },
+    { "kind": "call", "id": "read_file", "callee": "read_file", "conf": "high",
+      "ir": { "domain": "fs", "ops": ["read"], "object": "file", "scope": "auto", "mode": "allow" },
+      "args": [ { "role": "path", "kws": ["path"], "required": true } ] },
+    { "kind": "call", "id": "edit_file", "callee": "edit_file", "conf": "high",
+      "ir": { "domain": "fs", "ops": ["read", "write"], "object": "file", "scope": "auto", "mode": "allow" },
+      "args": [ { "role": "path", "kws": ["path"], "required": true } ] },
+    { "kind": "call", "id": "list_dir", "callee": "list_dir", "conf": "high",
+      "ir": { "domain": "fs", "ops": ["read"], "object": "dir", "scope": "exact", "mode": "allow" },
+      "args": [ { "role": "path", "kws": ["path"], "required": true } ] },
+    { "kind": "call", "id": "mkdir", "callee": "mkdir", "conf": "high",
+      "ir": { "domain": "fs", "ops": ["mkdir"], "object": "dir", "scope": "domain_default", "mode": "allow" },
+      "args": [ { "role": "path", "kws": ["path"], "required": true } ] },
+    { "kind": "call", "id": "remove_file", "callee": "remove_file", "conf": "high",
+      "ir": { "domain": "fs", "ops": ["remove"], "object": "file", "scope": "domain_default", "mode": "allow" },
+      "args": [ { "role": "path", "kws": ["path"], "required": true } ] },
+    { "kind": "freeform", "id": "bash", "callee": "bash" },
+    { "kind": "call", "id": "fetch", "callee": "fetch", "conf": "high",
+      "ir": { "domain": "net", "ops": ["connect"], "object": "endpoint", "protocol": "tcp",
+              "scope": "exact", "mode": "allow" },
+      "args": [ { "role": "url", "kws": ["url"], "required": true } ] }
+  ],
+  "modules": []
+}

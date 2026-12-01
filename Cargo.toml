@@ -1,0 +1,33 @@
+[package]
+name = "hedwig"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+description = "面向 Linux 的进程级沙箱规则生成与审计对账工具"
+license = "MIT"
+
+[lib]
+name = "hedwig"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hedwig"
+path = "src/main.rs"
+
+[dependencies]
+glob = "0.3.4"
+goblin = { version = "0.10.7", default-features = false, features = ["alloc", "elf32", "elf64", "endian_fd"] }
+rmcp = { version = "3.12", default-features = false, features = ["server", "macros", "schemars", "transport-io"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+rustpython-parser = "0.4.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+sha2 = "0.11.0"
+shlex = "2.0.1"
+# 错误类型与中文诊断同处声明，避免单独维护 Display 实现。
+thiserror = "2.0.20"
+tokio = { version = "1", features = ["rt"] }
+tree-sitter = "0.27.0"
+tree-sitter-bash = "0.25.1"
+tree-sitter-nginx = "1.0.1"
+walkdir = "2.5.0"
